@@ -16,5 +16,11 @@ interface ExpenseDao {
     suspend fun getAllExpenses(): List<Expense>
 
     @RawQuery
-    suspend fun executeQuery(query: SupportSQLiteQuery): List<Expense>
+    suspend fun executeListQuery(query: SupportSQLiteQuery): List<Expense>
+
+    @RawQuery
+    suspend fun executeSummaryQuery(query: SupportSQLiteQuery): Double
+
+    @RawQuery
+    suspend fun executeQuery(query: SupportSQLiteQuery): Int
 }

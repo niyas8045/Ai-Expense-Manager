@@ -10,6 +10,6 @@ data class Expense(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val note: String?,
     val amount: Double,
-    val category: String,
+    val category: String?,
     val date: Long
 )

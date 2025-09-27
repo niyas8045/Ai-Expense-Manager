@@ -11,6 +11,8 @@ import com.ponzylab.aiexpensemanager.ai.expenseFunctions
 import com.ponzylab.aiexpensemanager.domain.AddExpenseUseCase
 import com.ponzylab.aiexpensemanager.domain.GetCurrentTimestampUseCase
 import com.ponzylab.aiexpensemanager.domain.ExecuteExpenseQueryUseCase
+import com.ponzylab.aiexpensemanager.domain.ExecuteExpenseSummaryQueryUseCase
+import com.ponzylab.aiexpensemanager.domain.ExecuteDynamicQueryUseCase
 import com.ponzylab.aiexpensemanager.repo.ExpenseRepo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -44,7 +46,9 @@ sealed class ChatIntent {
 class ChatViewModel @Inject constructor(
     private val getCurrentTimestampUseCase: GetCurrentTimestampUseCase,
     private val addExpenseUseCase: AddExpenseUseCase,
-    private val executeExpenseQueryUseCase: ExecuteExpenseQueryUseCase
+    private val executeExpenseQueryUseCase: ExecuteExpenseQueryUseCase,
+    private val executeExpenseSummaryQueryUseCase: ExecuteExpenseSummaryQueryUseCase,
+    private val executeDynamicQueryUseCase: ExecuteDynamicQueryUseCase
 ) : ViewModel() {
     private val _state = MutableStateFlow(ChatState())
     val state: StateFlow<ChatState> = _state.asStateFlow()
@@ -63,7 +67,7 @@ class ChatViewModel @Inject constructor(
             5. Always confirm when an expense has been added successfully
             6. Be concise and professional in responses
             7. Ask for clarification if expense details are ambiguous
-            8. When users request lists, summaries, or filtered views of expenses (e.g., by category, date, or amount), use the run_expense_query tool to construct and execute dynamic Room queries. Ensure queries and parameters match the user's intent and the database schema.
+            8. When users request lists, summaries, or filtered views of expenses (e.g., by category, date, or amount), use the run_expense_query tool to construct and execute dynamic Room queries. For aggregate calculations like total amounts, counts, or averages, use the run_expense_summary_query tool. For database modifications like deleting or updating expenses, use the execute_dynamic_query tool. Ensure queries and parameters match the user's intent and the database schema.
 
             Expense Database Structure:
             - id: Auto-generated primary key
@@ -133,6 +137,8 @@ class ChatViewModel @Inject constructor(
                         FunctionNames.GET_CURRENT_TIMESTAMP -> getCurrentTimestampUseCase()
                         FunctionNames.ADD_EXPENSE -> addExpenseUseCase(functionCall.args)
                         FunctionNames.RUN_EXPENSE_QUERY -> executeExpenseQueryUseCase(functionCall.args)
+                        FunctionNames.RUN_EXPENSE_SUMMARY_QUERY -> executeExpenseSummaryQueryUseCase(functionCall.args)
+                        FunctionNames.EXECUTE_DYNAMIC_QUERY -> executeDynamicQueryUseCase(functionCall.args)
                         else -> null
                     }
                 }

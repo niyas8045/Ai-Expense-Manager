@@ -20,6 +20,16 @@ class ExpenseRepo @Inject constructor(appDatabase: AppDatabase) {
 
     suspend fun runDynamicQuery(query: String, args: List<String>): List<Expense> {
         val sqlQuery = SimpleSQLiteQuery(query, args.toTypedArray())
+        return expenseDao.executeListQuery(sqlQuery)
+    }
+
+    suspend fun runDynamicSummaryQuery(query: String, args: List<String>): Double {
+        val sqlQuery = SimpleSQLiteQuery(query, args.toTypedArray())
+        return expenseDao.executeSummaryQuery(sqlQuery)
+    }
+
+    suspend fun runExecuteQuery(query: String, args: List<String>): Int {
+        val sqlQuery = SimpleSQLiteQuery(query, args.toTypedArray())
         return expenseDao.executeQuery(sqlQuery)
     }
 }
