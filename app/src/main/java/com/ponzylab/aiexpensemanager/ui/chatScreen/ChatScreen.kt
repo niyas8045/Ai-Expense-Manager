@@ -19,6 +19,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
@@ -65,7 +66,7 @@ fun ChatScreenContent(
         TopAppBar(title = { Text("AI Expense Manager") }, actions = {
             IconButton(onClick = gotoExpenseList) {
                 Icon(
-                    imageVector = Icons.Filled.Home,
+                    imageVector = Icons.Filled.History,
                     contentDescription = "Show full expense list"
                 )
             }
@@ -90,7 +91,7 @@ fun ChatScreenContent(
             ) {
                 val reversedMessages = chatState.messages.reversed().toMutableList()
                 if (chatState.isLoading) {
-                    reversedMessages.add(0, Message("Bot is typing...", false))
+                    reversedMessages.add(0, Message("AI is thinking...", false))
                 }
                 items(reversedMessages) { message ->
                     if (message.text == "Bot is typing..." && !message.isUser) {

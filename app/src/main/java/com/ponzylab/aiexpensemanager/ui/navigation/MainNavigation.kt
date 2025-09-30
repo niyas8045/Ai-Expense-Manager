@@ -16,6 +16,6 @@ fun MainNavigation() {
         composable<ChatScreen> { ChatScreen(gotoExpenseList = {
             navController.navigate(ExpenseListScreen)
         }) }
-        composable<ExpenseListScreen> { ExpenseListScreen() }
+        composable<ExpenseListScreen> { ExpenseListScreen { navController.navigateUp() } }
     }
 }

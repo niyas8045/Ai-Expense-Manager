@@ -55,7 +55,7 @@ class ChatViewModel @Inject constructor(
 
     val generativeModel = Firebase.ai(backend = GenerativeBackend.googleAI())
         .generativeModel(
-            "gemini-2.5-flash",
+            "gemini-2.0-flash-001",
             tools = listOf(Tool.functionDeclarations(expenseFunctions)),
             systemInstruction = content {
                 """
@@ -67,7 +67,7 @@ class ChatViewModel @Inject constructor(
             5. Always confirm when an expense has been added successfully
             6. Be concise and professional in responses
             7. Ask for clarification if expense details are ambiguous
-            8. When users request lists, summaries, or filtered views of expenses (e.g., by category, date, or amount), use the run_expense_query tool to construct and execute dynamic Room queries. For aggregate calculations like total amounts, counts, or averages, use the run_expense_summary_query tool. For database modifications like deleting or updating expenses, use the execute_dynamic_query tool. Ensure queries and parameters match the user's intent and the database schema.
+            8. When users request lists, summaries, or filtered views of expenses (e.g., by category, date, or amount), use the run_expense_query tool to construct and execute dynamic Room queries. For aggregate calculations like total amounts, counts, or averages, use the run_expense_summary_query tool. For deleting or updating expenses, use the execute_dynamic_query tool which only supports DELETE and UPDATE operations on the expense table. Ensure queries and parameters match the user's intent and the database schema.
 
             Expense Database Structure:
             - id: Auto-generated primary key

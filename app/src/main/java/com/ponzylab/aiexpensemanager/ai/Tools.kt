@@ -41,9 +41,9 @@ val expenseFunctions = listOf(
     ),
     FunctionDeclaration(
         name = "execute_dynamic_query",
-        description = "Execute dynamic Room queries for database modifications like DELETE, UPDATE, or other operations that don't return data but affect the database. Use this function when the user wants to delete expenses, update expense details, or perform other database modifications. Returns the number of affected rows.",
+        description = "Execute DELETE or UPDATE operations on the expense table only. Use this function when the user wants to delete expenses or update expense details. Only DELETE and UPDATE operations are allowed on the expense table",
         parameters = mapOf(
-            "query" to Schema.string(description = "Dynamic Room query string for database modifications. Example: 'DELETE FROM expense WHERE id = ?' or 'UPDATE expense SET amount = ? WHERE id = ?'"),
+            "query" to Schema.string(description = "DELETE or UPDATE query string for the expense table only. Examples: 'DELETE FROM expense WHERE id = ?' or 'UPDATE expense SET amount = ?, category = ? WHERE id = ?'. Only expense table operations are permitted."),
             "parameters" to Schema.array(
                 Schema.string("Query parameters for Room query, matching the placeholders in the query string.")
             )
